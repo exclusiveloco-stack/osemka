@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ósemka – dla korepetytora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F5FA,#0D1322);--card:light-dark(#fff,#151D31);--ink:light-dark(#141C33,#E6EBF6);--mut:light-dark(#59627A,#9AA4BB);--line:light-dark(#D7DDE9,#283350);--pen:light-dark(#2343C4,#86A2FF);--pens:light-dark(#E3E9FF,#1E2A52);--red:light-dark(#BF3328,#FF8576);--ok:light-dark(#1C7448,#56C98F);--warn:light-dark(#9A6200,#F0B44C);--on:light-dark(#fff,#0D1322)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.1}h3{font-size:18px}p{margin:0}
+.muted{color:var(--mut)}.small{font-size:14px}.tiny{font-size:13px}.lab{font-size:13px;color:var(--mut);font-weight:700}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:700}.big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:36px;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stack{display:flex;flex-direction:column;gap:14px}.stack.s{gap:8px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+nav.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+nav.seg button{flex:1;border:0;background:none;padding:11px 6px;font:inherit;font-weight:700;font-size:14px;color:var(--mut);min-height:44px}
+nav.seg button[aria-pressed=true]{background:var(--pens);color:var(--pen)}
+textarea,input{width:100%;font:inherit;font-size:16px;color:inherit;border:1.5px solid var(--line);border-radius:10px;padding:11px;background:var(--card)}
+textarea{min-height:120px;resize:vertical}textarea.code{min-height:70px;font-family:"JetBrains Mono",monospace;font-size:13px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;background:var(--pen);color:var(--on);min-height:48px;cursor:pointer;width:100%}
+.lv{display:flex;gap:6px;flex-wrap:wrap}.lv button{min-width:44px;height:44px;border:2px solid var(--line);background:var(--card);color:inherit;border-radius:8px;font-family:"JetBrains Mono",monospace;font-weight:700;cursor:pointer}
+.lv button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--on)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}.kv span{color:var(--mut)}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 90px 42px;gap:10px;align-items:center;font-size:14px}.tr b{text-align:right;font-family:"JetBrains Mono",monospace}
+.bar{display:block;height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%}.bar.r i{background:var(--red)}.bar.w i{background:var(--warn)}.bar.g i{background:var(--ok)}
+.passage{white-space:pre-wrap;max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;font:inherit}
+details summary{cursor:pointer;font-weight:700;color:var(--pen)}.warn{color:var(--red);font-weight:700}
+ol,ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;z-index:20}
+a{color:var(--pen)}
+</style></head><body><main>
+<div class="stack s"><span class="lab">Ósemka · strona dla korepetytora</span><h1>Sprawdzanie i raporty</h1><p class="muted small">Nic nie jest tu zapisywane ani wysyłane. Wklejasz to, co przysłał uczeń, i odsyłasz mu krótki kod.</p></div>
+<nav class="seg" aria-label="Narzędzia"><button data-t="raport">Raport</button><button data-t="esej">Wypracowanie</button><button data-t="arkusz">Arkusz z matmy</button><button data-t="pomoc">Jak to działa</button></nav>
+<section data-t="raport" class="stack"><div class="card stack s"><label class="lab" for="repin">Wklej raport tygodniowy (z polskiego, z matematyki albo oba naraz)</label><textarea id="repin" placeholder="RAPORT – Ósemka z …&#10;…&#10;Kod raportu: …"></textarea><button class="btn" id="repgo">Pokaż podsumowanie</button></div><div id="repout" class="stack"></div></section>
+<section data-t="esej" class="stack" hidden><div class="card stack s"><label class="lab" for="esin">Wklej pakiet wypracowania (zaczyna się od „INSTRUKCJA DLA SPRAWDZAJĄCEGO”)</label><textarea id="esin"></textarea><button class="btn" id="esgo">Wczytaj pracę</button><p class="tiny muted">Możesz też wkleić cały pakiet do czatu z Claude – zawiera instrukcję oceniania według kryteriów CKE i odpowie kodem OCENA.</p></div><div id="esout" class="stack"></div></section>
+<section data-t="arkusz" class="stack" hidden><div class="card stack s"><label class="lab" for="pain">Wklej wiadomość od ucznia (zaczyna się od „ARKUSZ DO SPRAWDZENIA”)</label><textarea id="pain"></textarea><button class="btn" id="pago">Wczytaj arkusz</button></div><div id="paout" class="stack"></div></section>
+<section data-t="pomoc" class="stack" hidden><div class="card stack s"><h3>Jak to działa</h3><ol>
+<li>Uczeń ćwiczy w aplikacjach „Ósemka z polskiego” i „Ósemka z matmy”. Postępy są zapisane tylko w jego telefonie.</li>
+<li><b>Raport:</b> w niedzielę uczeń wysyła raporty (tekst z kodem). Wklej je w zakładce Raport – zobaczysz najsłabsze tematy i prognozę.</li>
+<li><b>Wypracowanie:</b> uczeń wysyła pakiet z tekstem pracy. Oceń według kryteriów CKE (0–20 pkt) i odeślij linijkę <span class="mono">OCENA|…</span>.</li>
+<li><b>Arkusz z matematyki:</b> raz w miesiącu uczeń rozwiązuje arkusz CKE na papierze i wysyła wiadomość ze zdjęciami. Popraw punkty według zasad oceniania CKE i odeślij linijkę <span class="mono">MATMA|…</span>.</li>
+<li>Uczeń wkleja kod w aplikacji – ocena zapisuje się przy pracy i liczy się w prognozie.</li></ol>
+<p class="small muted">Arkusze i zasady oceniania: <a href="https://cke.gov.pl/egzamin-osmoklasisty/arkusze/">cke.gov.pl → Egzamin ósmoklasisty → Arkusze</a>.</p></div></section>
+</main>
+<script>
+const KRYTERIA = [
+ {id:"temat", name:"Realizacja tematu", max:2, levels:{
+   2:"Forma zgodna z poleceniem (rozprawka / przemówienie / opowiadanie), wszystkie elementy tematu zrealizowane, jest odwołanie do lektury obowiązkowej.",
+   1:"Forma zgodna, ale nie wszystkie elementy tematu zrealizowane albo realizacja częściowa.",
+   0:"Praca nie na temat albo bez odwołania do lektury obowiązkowej – wtedy cała praca dostaje 0 pkt."}},
+ {id:"retor", name:"Elementy retoryczne (arg.) / twórcze (opow.)", max:5, levels:{
+   5:"Arg.: pogłębiona argumentacja, trafne argumenty, funkcjonalne przykłady, wnioski. Opow.: ciekawa, spójna, rozbudowana fabuła z punktem kulminacyjnym, dialogi i opisy przeżyć służą historii.",
+   4:"Jak wyżej, z drobnymi usterkami: argumentacja poprawna, ale nie zawsze pogłębiona / fabuła dobra, ale mniej rozbudowana.",
+   3:"Argumentacja częściowo trafna, przykłady nie zawsze funkcjonalne / fabuła poprawna, lecz schematyczna.",
+   2:"Argumentacja powierzchowna, przewaga streszczenia nad argumentem / fabuła uboga.",
+   1:"Pojedyncze, słabo uzasadnione argumenty / fabuła szczątkowa.",
+   0:"Brak argumentacji / brak fabuły."}},
+ {id:"lit", name:"Kompetencje literackie i kulturowe", max:2, levels:{
+   2:"Funkcjonalne i poprawne odwołanie do lektury obowiązkowej (i drugiego utworu, jeśli temat tego wymaga), bez błędów rzeczowych.",
+   1:"Odwołanie poprawne, ale powierzchowne, albo z drobnymi nieścisłościami.",
+   0:"Błędy rzeczowe w odwołaniach do lektur."}},
+ {id:"komp", name:"Kompozycja", max:2, levels:{
+   2:"Tekst spójny i logiczny, wyraźny wstęp, rozwinięcie i zakończenie, akapity.",
+   1:"Usterki w spójności lub podziale na akapity.",
+   0:"Tekst chaotyczny."}},
+ {id:"styl", name:"Styl", max:2, levels:{
+   2:"Styl odpowiedni do formy (starannie, bez potocyzmów), jednolity.",
+   1:"Nieliczne usterki stylu.",
+   0:"Styl nieodpowiedni lub niejednolity."}},
+ {id:"jez", name:"Język", max:4, levels:{
+   4:"Szeroki zakres słownictwa i składni, pojedyncze błędy językowe.",
+   3:"Szeroki lub zadowalający zakres, kilka błędów.",
+   2:"Zadowalający zakres, więcej błędów.",
+   1:"Wąski zakres i liczne błędy.",
+   0:"Bardzo liczne błędy utrudniające zrozumienie."}},
+ {id:"orto", name:"Ortografia", max:2, levels:{
+   2:"Najwyżej 1 błąd ortograficzny.",
+   1:"2–3 błędy ortograficzne.",
+   0:"4 lub więcej błędów."}},
+ {id:"interp", name:"Interpunkcja", max:1, levels:{
+   1:"Niewiele błędów interpunkcyjnych (w zasadach z 2026 r.: do 9).",
+   0:"Więcej błędów (10 i więcej)."}}
+];
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const day = n => { const u = new Date(n * 864e5); return u.getUTCDate() + "." + String(u.getUTCMonth() + 1).padStart(2, "0"); };
+const toast = m => { const t = document.createElement("div"); t.className = "toast"; t.textContent = m; document.body.appendChild(t); setTimeout(() => t.remove(), 2600); };
+const copy = (el) => { try { navigator.clipboard.writeText(el.value).then(() => toast("Skopiowano."), () => { el.select(); toast("Zaznaczone – skopiuj ręcznie."); }); } catch (e) { el.select(); toast("Zaznaczone – skopiuj ręcznie."); } };
+const PAPERS = { pr2026: "Próbny CKE – grudzień 2026", p2025: "Egzamin 2025 – termin główny", pr2025: "Próbny CKE – grudzień 2025", p2026: "Egzamin 2026 – termin główny", d2026: "Egzamin 2026 – termin dodatkowy", d2025: "Egzamin 2025 – termin dodatkowy", pr2024: "Próbny CKE – grudzień 2024" };
+
+// ---- zakładki ----
+let tab = "raport";
+function setTab(t) { tab = t; document.querySelectorAll("nav.seg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === t)); document.querySelectorAll("section[data-t]").forEach(s => s.hidden = s.dataset.t !== t); }
+
+// ---- raporty ----
+function decodeCodes(txt) {
+  const out = [];
+  const re = /Kod raportu:\s*([A-Za-z0-9+/=]+)/g; let m;
+  const cands = []; while ((m = re.exec(txt))) cands.push(m[1]);
+  if (!cands.length) cands.push(...(txt.match(/[A-Za-z0-9+/=]{40,}/g) || []));
+  for (const c of cands) { try { out.push(JSON.parse(decodeURIComponent(escape(atob(c))))); } catch (e) { } }
+  return out;
+}
+const pc = (a, b) => b ? Math.round(a / b * 100) + "%" : "–";
+const bar = v => v == null ? "" : `<span class="bar ${v < 50 ? "r" : v < 75 ? "w" : "g"}"><i style="width:${v}%"></i></span>`;
+function reportCard(r) {
+  if (r.v === 1) return `<div class="card stack s"><span class="lab">Język polski · ${day(r.f)}–${day(r.t)}</span>
+   <div class="kv"><span>Dni nauki</span><b>${r.da}/7</b><span>Czas</span><b>${r.m} min</b><span>Zadania</span><b>${r.n} · ${pc(r.ok, r.n)} dobrze</b><span>Test tygodnia</span><b>${r.te ?? "nie zrobiony"}${r.te != null ? "%" : ""}</b><span>Wypracowania</span><b>${r.e}${r.le != null ? ` · ostatnie ${r.le}/20` : ""}</b><span>Prognoza</span><b>${r.p != null ? r.p + "% ≈ " + (r.p * 0.35).toFixed(1).replace(".", ",") + "/35 pkt" : "za mało danych"}</b></div>
+   ${r.w?.length ? `<p class="lab">Najsłabsze tematy</p>${r.w.map(([n, v]) => `<div class="tr"><span>${esc(n)}</span>${bar(v)}<b>${v}%</b></div>`).join("")}` : ""}</div>`;
+  if (r.v === "m1") return `<div class="card stack s"><span class="lab">Matematyka · ${day(r.f)}–${day(r.t)}</span>
+   <div class="kv"><span>Treningi</span><b>${r.tr}/5</b><span>Czas</span><b>${r.m} min</b><span>Zadania</span><b>${r.n} · ${pc(r.ok, r.n)} bez błędu</b><span>Mini-arkusz</span><b>${r.mi != null ? r.mi + "%" : "nie zrobiony"}</b><span>Ostatni arkusz CKE</span><b>${r.pa ? esc(PAPERS[r.pa[0]] || r.pa[0]) + " – " + r.pa[1] + "/30" : "brak"}</b><span>Prognoza</span><b>${r.p != null ? r.p + "% ≈ " + (r.p * 0.35).toFixed(1).replace(".", ",") + "/35 pkt" : "za mało danych"}</b></div>
+   ${r.w?.length ? `<p class="lab">Najsłabsze tematy</p>${r.w.map(([n, v]) => `<div class="tr"><span>${esc(n)}</span>${bar(v)}<b>${v}%</b></div>`).join("")}` : ""}</div>`;
+  return "";
+}
+function showReports() {
+  const rs = decodeCodes($("repin").value).filter(r => r.v === 1 || r.v === "m1");
+  if (!rs.length) { $("repout").innerHTML = ""; return toast("Nie znalazłem kodu raportu. Wklej cały raport (z linijką „Kod raportu”)."); }
+  const pl = rs.filter(r => r.v === 1).pop(), ma = rs.filter(r => r.v === "m1").pop();
+  let sum = "";
+  if (pl?.p != null || ma?.p != null) sum = `<div class="card"><span class="lab">Szacunek z egzaminu (polski + matematyka, maks. 70 pkt)</span><div class="big">${(((pl?.p ?? 0) + (ma?.p ?? 0)) * 0.35).toFixed(1).replace(".", ",")}</div><p class="tiny muted">${pl?.p == null || ma?.p == null ? "Brakuje prognozy z jednego przedmiotu – wklej oba raporty. " : ""}Do tego dochodzi angielski (maks. 30 pkt) i świadectwo (maks. 100 pkt).</p></div>`;
+  $("repout").innerHTML = sum + [pl, ma].filter(Boolean).map(reportCard).join("");
+}
+
+// ---- wypracowanie ----
+let E = null;
+function parsePackage(str) {
+  const id = (str.match(/ID pracy:\s*(\S+)/) || [])[1]; if (!id) return null;
+  const get = re => ((str.match(re) || [])[1] || "").trim();
+  const text = (str.split("=== WYPRACOWANIE ===")[1] || "").split("=== SAMOOCENA")[0];
+  const body = text.split(/Liczba wyrazów:.*\n/)[1] || "";
+  return { id, name: get(/Uczeń:\s*(.*)/), form: get(/Forma:\s*(.*)/), topic: get(/Temat:\s*(.*)/), words: get(/Liczba wyrazów:\s*(\d+)/), text: body.trim(), self: (str.split("=== SAMOOCENA")[1] || "").trim() };
+}
+function essayView() {
+  if (!E) return;
+  const m = E.marks, done = KRYTERIA.every(k => m[k.id] !== undefined);
+  const sum = KRYTERIA.reduce((a, k) => a + (+m[k.id] || 0), 0);
+  const code = done ? `OCENA|${E.p.id}|${KRYTERIA.map(k => m[k.id]).join("|")}|${(E.note || "").replace(/\|/g, "/").replace(/\n/g, " ").trim()}` : "";
+  $("esout").innerHTML = `<div class="card stack s"><span class="lab">${esc(E.p.name || "uczeń")} · ${esc(E.p.form)} · ${esc(E.p.words)} wyrazów</span><h3>${esc(E.p.topic)}</h3>${+E.p.words <= 180 ? `<p class="warn">Praca ma 180 wyrazów lub mniej – ocenia się tylko trzy pierwsze kryteria.</p>` : ""}<details open><summary>Tekst pracy</summary><div class="passage">${esc(E.p.text)}</div></details>${E.p.self ? `<details><summary>Samoocena ucznia</summary><pre class="passage">${esc(E.p.self)}</pre></details>` : ""}</div>
+  ${KRYTERIA.map(k => `<div class="card stack s"><div class="row between"><b>${esc(k.name)}</b><span class="mono">${m[k.id] ?? "–"}/${k.max}</span></div><div class="lv">${[...Array(k.max + 1).keys()].reverse().map(v => `<button aria-pressed="${m[k.id] === v}" data-k="${k.id}" data-v="${v}">${v}</button>`).join("")}</div><p class="tiny muted">${esc(k.levels[m[k.id] ?? k.max] || "")}</p></div>`).join("")}
+  <div class="card stack s"><label class="lab" for="esnote">Komentarz dla ucznia (2–3 konkretne wskazówki)</label><textarea id="esnote">${esc(E.note || "")}</textarea></div>
+  <div class="card stack s"><div class="row between"><h3>Suma</h3><span class="big">${sum}/20</span></div>${done ? `<textarea id="escode" readonly class="code">${esc(code)}</textarea><button class="btn" id="escopy">Kopiuj kod dla ucznia</button><p class="tiny muted">Uczeń wkleja kod w aplikacji: Pisanie → praca → krok 6.</p>` : `<p class="small muted">Zaznacz punkty we wszystkich kryteriach – pojawi się kod.</p>`}</div>`;
+}
+
+// ---- arkusz z matematyki ----
+let P = null;
+function parsePaper(str) {
+  const id = (str.match(/^ID:\s*(\S+)/m) || [])[1]; if (!id) return null;
+  const s = str.match(/zamknięte\s*(\d+)\/15,\s*otwarte\s*(\d+)\/15/);
+  return { id, name: (str.match(/Arkusz:\s*(.*)/) || [])[1] || PAPERS[id] || id, c: s ? +s[1] : null, o: s ? +s[2] : null, who: ((str.match(/Ósemka z matmy – (.*)/) || [])[1] || "").trim() };
+}
+function paperTotals() {
+  const ok = [P.c, P.o].every(v => Number.isInteger(v) && v >= 0 && v <= 15);
+  const code = ok ? `MATMA|${P.id}|${P.c}|${P.o}|${(P.note || "").replace(/\|/g, "/").replace(/\n/g, " ").trim()}` : "";
+  $("patot").innerHTML = `<div class="row between"><h3>Razem</h3><span class="big">${ok ? P.c + P.o : "–"}/30</span></div>${ok ? `<textarea id="pacode" readonly class="code">${esc(code)}</textarea><button class="btn" id="pacopy">Kopiuj kod dla ucznia</button><p class="tiny muted">Uczeń wkleja kod w aplikacji: Arkusze → ten arkusz → krok 4.</p>` : `<p class="small muted">Wpisz punkty od 0 do 15.</p>`}`;
+}
+function paperView() {
+  if (!P) return;
+  $("paout").innerHTML = `<div class="card stack s"><span class="lab">${esc(P.who || "uczeń")}</span><h3>${esc(P.name)}</h3><p class="small">Samoocena ucznia: zamknięte ${P.sc ?? "–"}/15, otwarte ${P.so ?? "–"}/15. Sprawdź zdjęcia zadań otwartych z zasadami oceniania CKE do tego arkusza (<a href="https://cke.gov.pl/egzamin-osmoklasisty/arkusze/">cke.gov.pl</a>).</p></div>
+  <div class="card stack s"><div class="grid2"><div><label class="lab" for="pac">Zamknięte (0–15)</label><input id="pac" type="number" inputmode="numeric" min="0" max="15" value="${P.c ?? ""}"></div><div><label class="lab" for="pao">Otwarte (0–15)</label><input id="pao" type="number" inputmode="numeric" min="0" max="15" value="${P.o ?? ""}"></div></div>
+  <label class="lab" for="panote">Komentarz dla ucznia (2–3 wskazówki)</label><textarea id="panote">${esc(P.note || "")}</textarea></div>
+  <div class="card stack s" id="patot"></div>`;
+  paperTotals();
+}
+
+document.addEventListener("click", ev => {
+  const b = ev.target.closest("button"); if (!b) return;
+  if (b.dataset.t && b.closest("nav.seg")) return setTab(b.dataset.t);
+  if (b.id === "repgo") return showReports();
+  if (b.id === "esgo") { const p = parsePackage($("esin").value); if (!p) return toast("To nie wygląda na pakiet wypracowania – brakuje linii „ID pracy”."); E = { p, marks: {}, note: "" }; essayView(); return; }
+  if (b.id === "pago") { const p = parsePaper($("pain").value); if (!p) return toast("To nie wygląda na pakiet arkusza – brakuje linii „ID:”."); P = Object.assign(p, { sc: p.c, so: p.o, note: "" }); paperView(); return; }
+  if (b.dataset.k && E) { const y = scrollY; E.marks[b.dataset.k] = +b.dataset.v; essayView(); scrollTo(0, y); return; }
+  if (b.id === "escopy") return copy($("escode"));
+  if (b.id === "pacopy") return copy($("pacode"));
+});
+document.addEventListener("input", ev => {
+  const el = ev.target;
+  if (el.id === "esnote" && E) { E.note = el.value; const c = $("escode"); if (c) c.value = c.value.split("|").slice(0, 10).join("|") + "|" + el.value.replace(/\|/g, "/").replace(/\n/g, " ").trim(); }
+  if ((el.id === "pac" || el.id === "pao") && P) { P[el.id === "pac" ? "c" : "o"] = el.value === "" ? null : +el.value; paperTotals(); }
+  if (el.id === "panote" && P) { P.note = el.value; paperTotals(); }
+});
+setTab("raport");
+}
+</script></body></html>

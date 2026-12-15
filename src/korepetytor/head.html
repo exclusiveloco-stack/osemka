@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Ósemka – dla korepetytora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F3F5FA,#0D1322);--card:light-dark(#fff,#151D31);--ink:light-dark(#141C33,#E6EBF6);--mut:light-dark(#59627A,#9AA4BB);--line:light-dark(#D7DDE9,#283350);--pen:light-dark(#2343C4,#86A2FF);--pens:light-dark(#E3E9FF,#1E2A52);--red:light-dark(#BF3328,#FF8576);--ok:light-dark(#1C7448,#56C98F);--warn:light-dark(#9A6200,#F0B44C);--on:light-dark(#fff,#0D1322)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:20px 16px 60px;display:flex;flex-direction:column;gap:14px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+h1{font-size:30px;line-height:1.1}h3{font-size:18px}p{margin:0}
+.muted{color:var(--mut)}.small{font-size:14px}.tiny{font-size:13px}.lab{font-size:13px;color:var(--mut);font-weight:700}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:700}.big{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:36px;line-height:1}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stack{display:flex;flex-direction:column;gap:14px}.stack.s{gap:8px}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+nav.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+nav.seg button{flex:1;border:0;background:none;padding:11px 6px;font:inherit;font-weight:700;font-size:14px;color:var(--mut);min-height:44px}
+nav.seg button[aria-pressed=true]{background:var(--pens);color:var(--pen)}
+textarea,input{width:100%;font:inherit;font-size:16px;color:inherit;border:1.5px solid var(--line);border-radius:10px;padding:11px;background:var(--card)}
+textarea{min-height:120px;resize:vertical}textarea.code{min-height:70px;font-family:"JetBrains Mono",monospace;font-size:13px}
+.btn{border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;background:var(--pen);color:var(--on);min-height:48px;cursor:pointer;width:100%}
+.lv{display:flex;gap:6px;flex-wrap:wrap}.lv button{min-width:44px;height:44px;border:2px solid var(--line);background:var(--card);color:inherit;border-radius:8px;font-family:"JetBrains Mono",monospace;font-weight:700;cursor:pointer}
+.lv button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:var(--on)}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:15px}.kv span{color:var(--mut)}
+.tr{display:grid;grid-template-columns:minmax(0,1fr) 90px 42px;gap:10px;align-items:center;font-size:14px}.tr b{text-align:right;font-family:"JetBrains Mono",monospace}
+.bar{display:block;height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%}.bar.r i{background:var(--red)}.bar.w i{background:var(--warn)}.bar.g i{background:var(--ok)}
+.passage{white-space:pre-wrap;max-height:50vh;overflow:auto;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:8px;font:inherit}
+details summary{cursor:pointer;font-weight:700;color:var(--pen)}.warn{color:var(--red);font-weight:700}
+ol,ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:24px;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:700;z-index:20}
+a{color:var(--pen)}
+</style></head><body><main>
+<div class="stack s"><span class="lab">Ósemka · strona dla korepetytora</span><h1>Sprawdzanie i raporty</h1><p class="muted small">Nic nie jest tu zapisywane ani wysyłane. Wklejasz to, co przysłał uczeń, i odsyłasz mu krótki kod.</p></div>
+<nav class="seg" aria-label="Narzędzia"><button data-t="raport">Raport</button><button data-t="esej">Wypracowanie</button><button data-t="arkusz">Arkusz z matmy</button><button data-t="pomoc">Jak to działa</button></nav>
+<section data-t="raport" class="stack"><div class="card stack s"><label class="lab" for="repin">Wklej raport tygodniowy (z polskiego, z matematyki albo oba naraz)</label><textarea id="repin" placeholder="RAPORT – Ósemka z …&#10;…&#10;Kod raportu: …"></textarea><button class="btn" id="repgo">Pokaż podsumowanie</button></div><div id="repout" class="stack"></div></section>
+<section data-t="esej" class="stack" hidden><div class="card stack s"><label class="lab" for="esin">Wklej pakiet wypracowania (zaczyna się od „INSTRUKCJA DLA SPRAWDZAJĄCEGO”)</label><textarea id="esin"></textarea><button class="btn" id="esgo">Wczytaj pracę</button><p class="tiny muted">Możesz też wkleić cały pakiet do czatu z Claude – zawiera instrukcję oceniania według kryteriów CKE i odpowie kodem OCENA.</p></div><div id="esout" class="stack"></div></section>
+<section data-t="arkusz" class="stack" hidden><div class="card stack s"><label class="lab" for="pain">Wklej wiadomość od ucznia (zaczyna się od „ARKUSZ DO SPRAWDZENIA”)</label><textarea id="pain"></textarea><button class="btn" id="pago">Wczytaj arkusz</button></div><div id="paout" class="stack"></div></section>
+<section data-t="pomoc" class="stack" hidden><div class="card stack s"><h3>Jak to działa</h3><ol>
+<li>Uczeń ćwiczy w aplikacjach „Ósemka z polskiego” i „Ósemka z matmy”. Postępy są zapisane tylko w jego telefonie.</li>
+<li><b>Raport:</b> w niedzielę uczeń wysyła raporty (tekst z kodem). Wklej je w zakładce Raport – zobaczysz najsłabsze tematy i prognozę.</li>
+<li><b>Wypracowanie:</b> uczeń wysyła pakiet z tekstem pracy. Oceń według kryteriów CKE (0–20 pkt) i odeślij linijkę <span class="mono">OCENA|…</span>.</li>
+<li><b>Arkusz z matematyki:</b> raz w miesiącu uczeń rozwiązuje arkusz CKE na papierze i wysyła wiadomość ze zdjęciami. Popraw punkty według zasad oceniania CKE i odeślij linijkę <span class="mono">MATMA|…</span>.</li>
+<li>Uczeń wkleja kod w aplikacji – ocena zapisuje się przy pracy i liczy się w prognozie.</li></ol>
+<p class="small muted">Arkusze i zasady oceniania: <a href="https://cke.gov.pl/egzamin-osmoklasisty/arkusze/">cke.gov.pl → Egzamin ósmoklasisty → Arkusze</a>.</p></div></section>
+</main>
