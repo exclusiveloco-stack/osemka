@@ -29,7 +29,7 @@
   function setState(s) { state = s; if (s === "ok") lastOk = Date.now(); paint(); }
   function schedule() { if (!key()) return; clearTimeout(pushT); pushT = setTimeout(function () { pushT = null; push(); }, 2500); }
   function push(force) {
-    var k = key(), data = ls.getItem(SK); if (!k || !data) return Promise.resolve();
+    var k = key(), data = ls.getItem(SK); if (!k || !data) { if (k) setState("ok"); return Promise.resolve(); }
     setState("sync");
     if (!ts()) orig.call(ls, TS, String(Date.now()));
     return fetch("/api/sync", { method: "PUT", headers: { "content-type": "application/json" }, keepalive: data.length < 60000, body: JSON.stringify({ key: k, app: APP, data: data, updated: ts(), force: !!force }) })
